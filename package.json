@@ -1,0 +1,11 @@
+{
+  "name": "duolingo-streak-web",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Local web app to check and auto-complete Duolingo Web streak sessions.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

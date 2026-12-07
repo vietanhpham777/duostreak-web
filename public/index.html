@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DuoStreak Web - Vì đốm lửa của bạn</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🔥</div>
+        <div>
+          <h1 class="brand-title">DuoStreak Web</h1>
+          <p class="brand-subtitle">Giữ Streak • Hồi Năng Lượng Free • Đổi Khóa Học • Farm XP Leo Top</p>
+        </div>
+      </div>
+      <div id="connection-pill" class="status-pill status-pill--neutral">
+        <span class="status-dot"></span>
+        <span id="connection-pill-text">Chưa kết nối</span>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- Streak Hero + Free Energy Refill -->
+      <section class="card hero-card">
+        <div class="hero-top">
+          <div class="streak-display">
+            <div id="streak-flame" class="streak-flame streak-flame--idle" aria-hidden="true">🔥</div>
+            <div class="streak-meta">
+              <span class="eyebrow">CHUỖI STREAK HIỆN TẠI</span>
+              <div class="streak-number-row">
+                <span id="streak-count" class="streak-number">--</span>
+                <span class="streak-unit">ngày</span>
+              </div>
+              <div id="today-badge" class="today-badge today-badge--neutral">
+                Chưa có dữ liệu
+              </div>
+            </div>
+          </div>
+
+          <button id="refresh-btn" type="button" class="btn btn-secondary btn-sm" disabled>
+            Làm mới
+          </button>
+        </div>
+
+        <div id="profile-bar" class="profile-bar hidden">
+          <div class="profile-identity">
+            <div id="profile-avatar" class="profile-avatar">D</div>
+            <div>
+              <div id="profile-name" class="profile-name">--</div>
+              <div id="profile-username" class="profile-username">@--</div>
+            </div>
+          </div>
+          <div class="profile-stats profile-stats--five">
+            <div class="stat-chip">
+              <span class="stat-label">Khóa học</span>
+              <strong id="profile-course" class="stat-value">-- → --</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Tổng XP</span>
+              <strong id="profile-xp" class="stat-value">0 XP</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Năng lượng / Tim</span>
+              <strong id="profile-health" class="stat-value">--</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Gems</span>
+              <strong id="profile-gems" class="stat-value">💎 0</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">Streak gần nhất</span>
+              <strong id="profile-end-date" class="stat-value">--</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-Click Streak Panel -->
+        <div class="action-panel">
+          <div class="section-subtitle-row">
+            <h3 class="subsection-title">🔥 Hoàn thành Streak 1-Click</h3>
+          </div>
+          <div class="action-controls">
+            <div class="control-group">
+              <span class="control-label">Số bài luyện tập (GLOBAL_PRACTICE)</span>
+              <div id="lesson-selector" class="lesson-selector" role="group" aria-label="Số bài học">
+                <button type="button" class="lesson-btn active" data-lessons="1">1</button>
+                <button type="button" class="lesson-btn" data-lessons="2">2</button>
+                <button type="button" class="lesson-btn" data-lessons="3">3</button>
+                <button type="button" class="lesson-btn" data-lessons="4">4</button>
+                <button type="button" class="lesson-btn" data-lessons="5">5</button>
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="skip-if-done" type="checkbox" checked />
+              <span>Bỏ qua nếu hôm nay đã hoàn thành streak</span>
+            </label>
+          </div>
+
+          <button id="complete-btn" type="button" class="btn btn-primary btn-hero">
+            <span id="complete-btn-spinner" class="spinner hidden" aria-hidden="true"></span>
+            <span id="complete-btn-text">Hoàn thành Streak ngay</span>
+          </button>
+
+          <div id="action-feedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Free Energy / Hearts Refill Panel -->
+        <div class="action-panel refill-panel">
+          <div class="section-subtitle-row">
+            <div>
+              <h3 class="subsection-title">⚡ Tự hồi Năng lượng / Tim Free (0 Gems)</h3>
+              <p class="subsection-desc">Chạy phiên luyện tập hồi phục miễn phí để nạp lại Tim / Năng lượng mà không tốn Gems.</p>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Mức hồi phục</span>
+            <div id="refill-selector" class="lesson-selector" role="group" aria-label="Số phiên hồi năng lượng">
+              <button type="button" class="lesson-btn lesson-btn--wide active" data-refill="auto">Tự đầy</button>
+              <button type="button" class="lesson-btn" data-refill="1">+1</button>
+              <button type="button" class="lesson-btn" data-refill="3">+3</button>
+              <button type="button" class="lesson-btn" data-refill="5">+5</button>
+            </div>
+          </div>
+
+          <button id="refill-btn" type="button" class="btn btn-purple btn-hero">
+            <span id="refill-btn-spinner" class="spinner hidden" aria-hidden="true"></span>
+            <span id="refill-btn-text">⚡ Hồi Năng Lượng Free ngay</span>
+          </button>
+
+          <div id="refill-feedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Right Column: Token Setup + Quick Course Switcher -->
+      <div class="side-stack">
+        <!-- Token Setup Card -->
+        <section class="card token-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Kết nối tài khoản Duolingo</h2>
+              <p class="card-desc">Dùng <code>jwt_token</code> từ trình duyệt đang đăng nhập Duolingo Web.</p>
+            </div>
+          </div>
+
+          <div id="saved-token-box" class="saved-token-box hidden">
+            <div class="saved-token-info">
+              <div class="saved-token-row">
+                <span class="saved-label">Token đã lưu:</span>
+                <code id="masked-token" class="code-pill">--</code>
+              </div>
+              <div class="saved-token-row">
+                <span class="saved-label">User ID (sub):</span>
+                <code id="saved-token-sub" class="code-pill">--</code>
+              </div>
+            </div>
+            <div class="saved-token-actions">
+              <button id="change-token-btn" type="button" class="btn btn-secondary btn-sm">Đổi token</button>
+              <button id="delete-token-btn" type="button" class="btn btn-danger btn-sm">Xóa token</button>
+            </div>
+          </div>
+
+          <form id="token-form" class="token-form">
+            <label class="input-label" for="token-input">Dán jwt_token của bạn</label>
+            <div class="token-input-wrap">
+              <input
+                id="token-input"
+                type="password"
+                class="text-input"
+                placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button id="toggle-token-vis" type="button" class="btn-icon" title="Hiện hoặc ẩn token">
+                Hiện
+              </button>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="save-token-local" type="checkbox" checked />
+              <span>Lưu token trên máy này (chỉ lưu local)</span>
+            </label>
+
+            <div class="token-form-actions">
+              <button id="connect-btn" type="submit" class="btn btn-blue">
+                Kiểm tra &amp; Kết nối
+              </button>
+              <button id="cancel-change-btn" type="button" class="btn btn-secondary hidden">
+                Hủy
+              </button>
+            </div>
+          </form>
+
+          <div id="token-feedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+          <details class="guide-box">
+            <summary class="guide-summary">Cách lấy <code>jwt_token</code> từ Duolingo Web</summary>
+            <div class="guide-content">
+              <div class="guide-step">
+                <strong>Cách 1 (Khuyên dùng — hoạt động cả khi cookie là HttpOnly):</strong>
+                <ol>
+                  <li>Mở <a href="https://www.duolingo.com" target="_blank" rel="noopener noreferrer">duolingo.com</a> và đảm bảo đã đăng nhập.</li>
+                  <li>Nhấn <kbd>F12</kbd> để mở DevTools.</li>
+                  <li>Chọn tab <strong>Application</strong> (Chrome/Edge) hoặc <strong>Storage</strong> (Firefox).</li>
+                  <li>Mở mục <strong>Cookies</strong> → <code>https://www.duolingo.com</code>.</li>
+                  <li>Tìm dòng tên <code>jwt_token</code> và copy toàn bộ giá trị ở cột <strong>Value</strong>.</li>
+                </ol>
+              </div>
+
+              <div class="guide-step">
+                <strong>Cách 2 (Nhanh qua Console):</strong>
+                <p>Dán đoạn lệnh sau vào tab <strong>Console</strong> trên trang Duolingo (nếu trình duyệt ẩn cookie HttpOnly, hãy dùng Cách 1):</p>
+                <div class="snippet-box">
+                  <code id="console-snippet">document.cookie.split(';').map(c=&gt;c.trim()).find(c=&gt;c.startsWith('jwt_token='))?.slice(10)</code>
+                  <button id="copy-snippet-btn" type="button" class="btn btn-secondary btn-xs">Copy</button>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <p class="privacy-note">
+            🔒 Ứng dụng chạy hoàn toàn local trên máy bạn (<code>127.0.0.1</code>). Token chỉ được gửi trực tiếp tới <code>www.duolingo.com</code>.
+          </p>
+        </section>
+
+        <!-- Quick Course Switcher Card -->
+        <section class="card course-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">🌐 Đổi khóa học nhanh</h2>
+              <p class="card-desc">Chuyển khóa học 1-click để học hoặc sang khóa tối ưu Farm Truyện (như <code>en → fr</code>) rồi quay lại ngay.</p>
+            </div>
+          </div>
+
+          <div class="course-section">
+            <span class="input-label">Khóa học đã đăng ký của bạn</span>
+            <div id="enrolled-courses-empty" class="course-empty">
+              Kết nối tài khoản để hiển thị danh sách khóa học của bạn.
+            </div>
+            <div id="enrolled-courses" class="course-pills hidden"></div>
+          </div>
+
+          <div class="course-section">
+            <span class="input-label">Chuyển nhanh phổ biến</span>
+            <div id="preset-courses" class="preset-chips">
+              <button type="button" class="chip-btn" data-from="vi" data-learning="en">🇻🇳→🇬🇧 Tiếng Anh (vi→en)</button>
+              <button type="button" class="chip-btn chip-btn--accent" data-from="en" data-learning="fr">🇬🇧→🇫🇷 Pháp (en→fr • Farm Story)</button>
+              <button type="button" class="chip-btn" data-from="en" data-learning="es">🇬🇧→🇪🇸 Tây Ban Nha (en→es)</button>
+              <button type="button" class="chip-btn" data-from="en" data-learning="ja">🇬🇧→🇯🇵 Nhật (en→ja)</button>
+              <button type="button" class="chip-btn" data-from="en" data-learning="ko">🇬🇧→🇰🇷 Hàn (en→ko)</button>
+              <button type="button" class="chip-btn" data-from="en" data-learning="zh">🇬🇧→🇨🇳 Trung (en→zh)</button>
+            </div>
+          </div>
+
+          <form id="custom-course-form" class="custom-course-form">
+            <div class="lang-pair-inputs">
+              <div class="lang-field">
+                <label for="course-from-input">Từ ngôn ngữ</label>
+                <input id="course-from-input" type="text" class="text-input" placeholder="vi" maxlength="8" />
+              </div>
+              <span class="lang-arrow" aria-hidden="true">→</span>
+              <div class="lang-field">
+                <label for="course-learning-input">Học ngôn ngữ</label>
+                <input id="course-learning-input" type="text" class="text-input" placeholder="en" maxlength="8" />
+              </div>
+              <button id="switch-course-btn" type="submit" class="btn btn-blue btn-sm">
+                Chuyển
+              </button>
+            </div>
+          </form>
+
+          <div id="course-feedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <!-- Full-Width XP & Leaderboard Farm Card -->
+      <section class="card farm-card">
+        <div class="card-header farm-header">
+          <div>
+            <h2 class="card-title">🚀 Chạy Farm XP &amp; Leo Top BXH</h2>
+            <p class="card-desc">Tự động cày XP liên tục ở chế độ nền với bộ đếm XP/phút trực tiếp, tự hồi năng lượng và chống Rate Limit.</p>
+          </div>
+          <span id="farm-status-badge" class="today-badge today-badge--neutral">Đang nghỉ</span>
+        </div>
+
+        <div class="farm-layout">
+          <div class="farm-controls">
+            <div class="form-row">
+              <span class="input-label">Chế độ Farm</span>
+              <div id="farm-mode-selector" class="mode-toggle" role="group" aria-label="Chế độ Farm">
+                <button type="button" class="mode-btn active" data-mode="practice">
+                  <strong>Luyện tập chuẩn</strong>
+                  <span>Mọi khóa học (vi→en...)</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="story">
+                  <strong>Truyện nhanh (Story)</strong>
+                  <span>Tốc độ cao (tự fallback nếu cần)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="label-inline">
+                <label class="input-label" for="farm-target-xp">Mục tiêu XP cần cày (+XP)</label>
+                <div id="farm-xp-presets" class="xp-presets">
+                  <button type="button" class="mini-chip" data-xp="100">+100</button>
+                  <button type="button" class="mini-chip active" data-xp="300">+300</button>
+                  <button type="button" class="mini-chip" data-xp="500">+500</button>
+                  <button type="button" class="mini-chip" data-xp="1000">+1000</button>
+                  <button type="button" class="mini-chip" data-xp="2000">+2000</button>
+                </div>
+              </div>
+              <div class="farm-num-grid">
+                <div>
+                  <label class="sub-label" for="farm-target-xp">Mục tiêu XP</label>
+                  <input id="farm-target-xp" type="number" class="text-input" min="10" max="20000" step="10" value="300" />
+                </div>
+                <div>
+                  <label class="sub-label" for="farm-max-sessions">Giới hạn số bài</label>
+                  <input id="farm-max-sessions" type="number" class="text-input" min="1" max="500" value="50" />
+                </div>
+                <div>
+                  <label class="sub-label" for="farm-delay-select">Tốc độ chạy</label>
+                  <select id="farm-delay-select" class="text-input">
+                    <option value="3000">An toàn (3.0s/bài)</option>
+                    <option value="1500" selected>Cân bằng (1.5s/bài)</option>
+                    <option value="800">Nhanh — Đua Top (0.8s/bài)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="farm-checkboxes">
+              <label class="checkbox-row">
+                <input id="farm-bonus" type="checkbox" checked />
+                <span>Kích hoạt điểm thưởng Bonus XP (nếu có)</span>
+              </label>
+              <label class="checkbox-row">
+                <input id="farm-auto-refill" type="checkbox" checked />
+                <span>Tự động hồi năng lượng / tim free khi cạn về 0</span>
+              </label>
+            </div>
+
+            <div class="farm-action-buttons">
+              <button id="farm-start-btn" type="button" class="btn btn-orange btn-hero">
+                🚀 Bắt đầu Farm XP
+              </button>
+              <button id="farm-stop-btn" type="button" class="btn btn-danger btn-hero hidden">
+                ⏹ Dừng Farm ngay
+              </button>
+            </div>
+
+            <div id="farm-feedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="farm-telemetry">
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span id="farm-progress-label">Tiến độ mục tiêu</span>
+                <strong id="farm-progress-pct">0%</strong>
+              </div>
+              <div class="progress-track">
+                <div id="farm-progress-fill" class="progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="telemetry-grid">
+              <div class="telemetry-tile">
+                <span class="stat-label">XP đã cày</span>
+                <strong id="farm-stat-xp" class="telemetry-val telemetry-val--orange">+0 XP</strong>
+              </div>
+              <div class="telemetry-tile">
+                <span class="stat-label">Số bài hoàn tất</span>
+                <strong id="farm-stat-sessions" class="telemetry-val">0 / 50</strong>
+              </div>
+              <div class="telemetry-tile">
+                <span class="stat-label">Tốc độ cày</span>
+                <strong id="farm-stat-rate" class="telemetry-val telemetry-val--green">0 XP/phút</strong>
+              </div>
+              <div class="telemetry-tile">
+                <span class="stat-label">Tổng XP hiện tại</span>
+                <strong id="farm-stat-total-xp" class="telemetry-val">--</strong>
+              </div>
+            </div>
+
+            <div class="farm-log-box">
+              <div class="farm-log-header">Nhật ký Farm trực tiếp</div>
+              <ul id="farm-logs" class="farm-log-list">
+                <li class="farm-log-empty">Chưa có phiên Farm nào đang chạy.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Activity History Card -->
+      <section class="card history-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Lịch sử hoạt động</h2>
+            <p class="card-desc">30 lần chạy gần nhất được lưu trên máy.</p>
+          </div>
+          <button id="clear-history-btn" type="button" class="btn btn-secondary btn-sm">
+            Xóa lịch sử
+          </button>
+        </div>
+
+        <div id="history-empty" class="history-empty">
+          Chưa có lịch sử chạy nào. Bấm <strong>Hoàn thành Streak ngay</strong> hoặc <strong>Bắt đầu Farm XP</strong> để bắt đầu.
+        </div>
+        <ul id="history-list" class="history-list hidden"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
