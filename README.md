@@ -1,5 +1,5 @@
 # DuoStreak Web
-
+Hello
 Ứng dụng web chạy local (Node.js thuần, không phụ thuộc thư viện npm bên ngoài) giúp quản lý tài khoản Duolingo Web nhanh chóng qua `jwt_token`:
 
 - **🔥 Giữ Streak 1-Click**: Kiểm tra trạng thái streak hôm nay và hoàn thành nhanh 1–5 bài luyện tập (`GLOBAL_PRACTICE`), tự bỏ qua nếu hôm nay đã hoàn thành.
